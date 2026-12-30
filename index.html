@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Uchqun Run</title>
+<meta name="claude:search" content="Uchqun Run is a 3D runner game for phones, in Uzbek, for children aged 5 to 12. The child types a name, picks a hero (Jasur, Zilola or an unlocked friend) and runs through 14 regions of Uzbekistan on a real illustrated map with painted landmark scenes, from Karakalpakstan to Tashkent, swiping between lanes, jumping, sliding, collecting coins and letters and choosing the right answer gate. Ten stages and a boss per region, a shop, and an endless mode with records. Similar in style to Subway Surfers, with learning tasks.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="bg"><div><img class="g" alt=""><img alt=""></div><div><img class="g" alt=""><img alt=""></div></div>
+<div id="scn"></div>
+<canvas id="gl" aria-label="O'yin maydoni"></canvas>
+<div id="load"><b>Uchqun Run</b><span>Krossovka bog'lanmoqda...</span><i></i><small class="by">Asoschi: <b>F&amp;F Marmalad</b></small></div>
+
+<section id="home" class="ui" hidden>
+  <header><button class="prof" id="bSet2" aria-label="Qahramonlar"><span class="ava"><img alt=""></span><span><b class="hi"></b><small class="rank"></small></span></button><div class="pill"><i data-i="coin"></i><b class="coins"></b></div><div class="pill"><i data-i="star"></i><b class="stars"></b></div><button class="ic" id="bSet" aria-label="Sozlamalar"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M10 2h4l.6 2.7 2 .9 2.5-1.3 2.6 3.4-2 2.1.3 2.2 2.3 1.6-1.4 4-2.9-.2-1.6 1.5-.1 2.8-4.3.8-1.3-2.6-2.1-.7-2.5 1.5-3-3 1.5-2.5-.7-2.1L1 12l.8-4.3 2.9-.2L6.1 6 6 3.5z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="4.2" fill="#193e78" stroke="none"/></svg></button></header>
+  <svg class="brand" viewBox="0 0 540 240" role="img" aria-label="Uchqun Run"><defs><linearGradient id="gSun" x2="0" y2="1"><stop stop-color="#fffbc0"/><stop offset=".35" stop-color="#ffe546"/><stop offset="1" stop-color="#ff9a00"/></linearGradient><linearGradient id="gIce" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#8affff"/><stop offset="1" stop-color="#10c5ff"/></linearGradient><path id="wing" d="M176 140H57L80 162H171M170 172H87L104 189H169M172 199H113L129 213H172" fill="url(#gSun)" stroke="#081d51" stroke-width="9" stroke-linejoin="round"/><text id="lgA" x="270" y="114" font-size="127" textLength="473" lengthAdjust="spacingAndGlyphs">UCHQUN</text><text id="lgB" x="270" y="211" font-size="121" textLength="230" lengthAdjust="spacingAndGlyphs">RUN</text></defs><g transform="rotate(-4 270 120) translate(7 0) skewX(-4)" text-anchor="middle" stroke-linejoin="round"><use href="#wing"/><use href="#wing" transform="translate(540 0) scale(-1 1)"/><use href="#lgA" y="9" stroke="#061539" stroke-width="22" fill="#061539"/><use href="#lgA" y="0" stroke="#072359" stroke-width="21" fill="#072359"/><use href="#lgA" y="5" stroke="#e95300" stroke-width="10" fill="#e95300"/><use href="#lgA" y="0" stroke="#fffed7" stroke-width="5" fill="#fffed7"/><use href="#lgA" y="0" stroke="none" stroke-width="0" fill="url(#gSun)"/><use href="#lgB" y="9" stroke="#061539" stroke-width="22" fill="#061539"/><use href="#lgB" y="0" stroke="#072359" stroke-width="21" fill="#072359"/><use href="#lgB" y="5" stroke="#005bcb" stroke-width="10" fill="#005bcb"/><use href="#lgB" y="0" stroke="#fffed7" stroke-width="5" fill="#fffed7"/><use href="#lgB" y="0" stroke="none" stroke-width="0" fill="url(#gIce)"/></g></svg>
+  <span class="grow"></span>
+  <button class="big play" id="bPlay"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 3Q5 1 7 2L21 11Q22 12 21 13L7 22Q5 23 5 21Z" fill="currentColor"/></svg>Sayohat</button>
+  <nav><button id="bEnd"><img src="ui/m0.webp" alt="">Cheksiz</button><button id="bHero"><img src="ui/m1.webp" alt="">Qahramon</button><button id="bShop"><img src="ui/m2.webp" alt="">Do'kon</button><button id="bGift"><img src="ui/m3.webp" alt="">Sovg'a</button></nav>
+</section>
+
+<section id="map" class="page" hidden><header><button class="ic" data-go="home" aria-label="Orqaga"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m15 5-7 7 7 7" stroke-width="4"/></svg></button><h2>O'zbekiston bo'ylab</h2><span class="grow"></span><div class="pill"><i data-i="star"></i><b class="stars"></b></div></header>
+  <div id="uz"><svg id="uzs" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid slice" aria-label="O'zbekiston xaritasi"></svg><button id="zoom">Yaqinlashtir</button></div>
+  <div class="body"><div id="pick" role="group" aria-label="14 ta hudud"></div><div id="reg"></div></div></section>
+
+<section id="shop" class="st3" hidden><header><button class="ic" data-go="home" aria-label="Orqaga"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m15 5-7 7 7 7" stroke-width="4"/></svg></button><h2>Do'kon</h2><div class="pill"><i data-i="coin"></i><b class="coins"></b></div></header>
+  <div class="thea"><div id="stage" class="stg"></div><span class="chip" id="wearer"></span><button class="ic turn" id="turn" aria-label="Aylantirish"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 8C-4 12 4 18 12 18s16-7 3-10M10 14l4 4-4 4"/><path d="m9 5 3-2 3 2v5l-3 2-3-2z"/></svg></button><div class="cap" id="cap" aria-live="polite"></div></div>
+  <div class="sheet"><div class="tabs"><button id="tS"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M2 10q5 2 7-4l6 6 6 2q2 2 1 5H2ZM3 16h18M11 8 9 10m5 0-2 2"/></svg>Oyoq kiyim</button><button id="tO"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 3 1 7l3 6 3-2v10h10V11l3 2 3-6-7-4c-1 5-7 5-8 0Z" fill="currentColor" stroke="none"/></svg>Kiyim</button><button id="tC"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 2c-2 4-8 9-8 13a8 8 0 1 0 16 0c0-4-6-9-8-13ZM8 15q0 3 3 3"/></svg>Rang</button></div><div id="items"></div><div id="buy"></div></div></section>
+
+<section id="heroes" class="st3" hidden><header><button class="ic" data-go="home" aria-label="Orqaga"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m15 5-7 7 7 7" stroke-width="4"/></svg></button><h2>Qahramonlar</h2><div class="pill sm1"><b id="hn"></b></div></header>
+  <div class="thea"><div id="stage2" class="stg"></div><button class="ic turn" id="turn2" aria-label="Aylantirish"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M6 8C-4 12 4 18 12 18s16-7 3-10M10 14l4 4-4 4"/><path d="m9 5 3-2 3 2v5l-3 2-3-2z"/></svg></button><div class="cap" id="hinf"></div></div>
+  <div class="sheet"><div id="hg"></div><div id="hact"></div></div></section>
+
+<section id="hud" class="ui" hidden>
+  <header><div class="pill"><i data-i="coin"></i><b id="hc">0</b></div><div id="hearts" role="img"></div><span class="grow"></span><button class="ic" id="bPause" aria-label="Pauza"><svg class="g" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg></button></header>
+  <div class="trk"><b id="rn"></b><b id="dist"></b></div>
+  <div id="bar"><i></i></div>
+  <div class="qst"><div id="mis"></div><div id="pw"></div></div><div id="word"></div>
+  <div id="q" hidden></div><div id="tip" hidden></div><div id="cue" role="status"></div><div id="toast"></div>
+</section>
+<div id="flash"></div>
+<section id="dlg" hidden></section>
+<section id="modal" hidden></section>
+<script src="three.min.js"></script><script src="map.js"></script><script src="regions.js"></script><script src="levels.js"></script><script src="encounter.js"></script><script src="props.js"></script><script src="fauna.js"></script><script src="hands.js"></script><script src="hero3d.js"></script><script src="heroes.js"></script><script src="data.js"></script><script src="world.js"></script><script src="scenery.js"></script><script src="tg.js"></script><script src="game.js"></script>
+</body></html>
